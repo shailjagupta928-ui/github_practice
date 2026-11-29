@@ -1,19 +1,19 @@
-#Workflow[No idendation required for naming the workflow]
+
+# Workflow name
 name: Hello
-#on tells when the workflow shoul learn(Give idendation by tab)
+
+# When should the workflow run?
 on:
-   workflow_dispatch:
+  workflow_dispatch:
 
-   # job tells what the workflow should do, there can be one or more than one jobs,hence we write Jobs
-   # jobs is an object so needs an idendation
+# What should the workflow do?
+jobs:
+  # First job
+  say-hello:
+    # Creates an ephemeral Ubuntu runner
+    runs-on: ubuntu-latest
 
-   jobs:
-      #first job (give idendation) 
-      say-hello:
-         #creates an Ephemeral Container with Ubuntu running
-         runs-on: ubuntu-latest
-         #That ephermal container will have steps to execute, hence name those steps and use run: run has the command
-         steps:
-             - name: Say hello to everyone
-               run: echo "Hello everyone"
-
+    # Steps to execute
+    steps:
+      - name: Say hello to everyone
+        run: echo "Hello everyone"
