@@ -1,0 +1,30 @@
+
+name: Hello
+
+# Trigger workflow manually
+on:
+  workflow_dispatch:
+
+# Jobs
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Say hello
+        run: echo "Hello everyone"
+
+      - name: Show current date
+        run: date
+
+      - name: Show current directory
+        run: pwd
+
+      - name: List files
+        run: ls
+
+      - name: Show system information
+        run: uname -a
+
+      - name: Workflow completed
+        run: echo "GitHub Actions workflow executed successfully!"
