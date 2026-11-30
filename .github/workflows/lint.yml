@@ -1,26 +1,32 @@
 
-# Goal: Automatically check Python code whenever changes are pushed.
-
 name: Auto Linter
 
 on:
   push:
+    branches:
+      - main
     paths:
-      - "**.py"
+      - '**.py'
+      - '.github/workflows/linter.yml'
 
 jobs:
   code:
     runs-on: ubuntu-latest
 
     steps:
-      # Step 1: Clone the repository code
-      - name: Checkout/Clone the code
+      - name: Checkout Code
         uses: actions/checkout@v4
 
-      # Step 2: Install Ruff
-      - name: Install Linter
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Ruff
         run: pip install ruff
 
-      # Step 3: Run the linter
-      - name: Check files for linting
+      - name: Run Linter
         run: ruff check .
+
+      - name: Check Formatting
+        run: ruff format --check .
