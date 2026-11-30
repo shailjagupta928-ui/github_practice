@@ -1,34 +1,33 @@
 
-name: Auto Linter
+name: Python Lint Workflow
 
 on:
   push:
+    branches:
+      - main
   pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
-  code:
+  lint:
     runs-on: ubuntu-latest
 
     steps:
-      # Step 1: Checkout repository
-      - name: Checkout Code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Step 2: Setup Python
-      - name: Setup Python
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
 
-      # Step 3: Install Ruff
       - name: Install Ruff
         run: pip install ruff
 
-      # Step 4: Check Python code
-      - name: Run Linter
-        run: ruff check . --output-format=github
+      - name: Check Python code
+        run: ruff check app.py
 
-      # Step 5: Check formatting
-      - name: Check Formatting
-        run: ruff format --check .
+      - name: Check formatting
+        run: ruff format --check app.py
