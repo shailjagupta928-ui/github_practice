@@ -12,5 +12,5 @@ name: Auto Linter
        steps:
          # this step will automatically clone the code of the current branch in the runner
          -name: Checkout/Clone the code
-          uses: action/checkout@07
+          uses: action/checkout@v7
        
