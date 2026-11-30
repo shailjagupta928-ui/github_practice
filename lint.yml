@@ -13,4 +13,9 @@ name: Auto Linter
          # this step will automatically clone the code of the current branch in the runner
          -name: Checkout/Clone the code
           uses: action/checkout@v7
-       
+          # this step will install the linting tool
+          -name: Install Linter
+            run: pip install ruff
+          # this step will run the linter
+          - name: Checks the files for linting
+             run: ruff check.
