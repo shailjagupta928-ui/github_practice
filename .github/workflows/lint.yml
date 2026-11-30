@@ -11,19 +11,24 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # Step 1: Checkout repository
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      # Step 2: Setup Python
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
 
+      # Step 3: Install Ruff
       - name: Install Ruff
         run: pip install ruff
 
+      # Step 4: Check Python code
       - name: Run Linter
-        run: ruff check .
+        run: ruff check . --output-format=github
 
+      # Step 5: Check formatting
       - name: Check Formatting
         run: ruff format --check .
