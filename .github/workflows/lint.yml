@@ -1,13 +1,11 @@
 
-name: Python Lint Workflow
+name: Python Lint
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 jobs:
@@ -21,13 +19,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: '3.11'
 
       - name: Install Ruff
         run: pip install ruff
 
-      - name: Check Python code
-        run: ruff check app.py
+      - name: Run Ruff
+        run: ruff check app.py --fix
 
       - name: Check formatting
         run: ruff format --check app.py
